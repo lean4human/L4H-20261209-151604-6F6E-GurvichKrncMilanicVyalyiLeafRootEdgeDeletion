@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal root degrees are admitted. Graphs on fewer than two vertices cannot satisfy the distinct-root condition, and disconnected patterns are allowed.",
+      "clause": "ordered-roots",
+      "conclusion": "For each ordered distinct pair satisfying the additional leaf and inherence hypotheses, the same pair is used in the deleted graph.",
+      "definitions": "Finite simple graphs are represented up to relabeling by simple graphs on Fin n. The vertices s and t are the first and second roots.",
+      "dependencies": "The target uses Mathlib SimpleGraph, Fin, and finite degree. Transport along a bijection of finite carriers preserves degrees and root order.",
+      "hypotheses": "The first root has degree at most that of the second under the convention in Section 1.2. Conjecture 6.4 itself requires that the roots be distinct.",
+      "nonvacuity": "The two endpoints of a two-vertex path are distinct with equal degrees, so both root conditions can be met.",
+      "quantifiers": "The prefix ranges over every cardinality n, every simple graph on Fin n, and every ordered triple s, t, u of its vertices.",
+      "scope_and_credit": "The degree convention comes from Gurvich, Krnc, Milanič, and Vyalyi, Section 1.2, page 4. The distinctness restriction belongs to their Conjecture 6.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices of H still belong to the map and its range. Extra host edges incident with their images can be used in an extension.",
+      "clause": "nni-copy",
+      "conclusion": "The range identifies which host vertices belong to the copy, and images of the two distinguished vertices identify its roots.",
+      "definitions": "SimpleGraph.Copy consists of an injective graph homomorphism. Its range gives the copy vertices and the transported pattern edges give the chosen subgraph.",
+      "dependencies": "Mathlib SimpleGraph.Copy and Set.range on the coerced vertex map supply the injection and its image.",
+      "hypotheses": "Every edge of H maps to a host edge and distinct vertices have distinct images. Extra host edges on the image are permitted.",
+      "nonvacuity": "The identity map into H supplies a copy, including when H is disconnected or has an isolated root.",
+      "quantifiers": "A copy assigns one host vertex to every pattern vertex. Each copy f used by the target carries the root pair as its images f s and f t.",
+      "scope_and_credit": "Section 1.2, page 4, defines a subgraph embedding by adjacency preservation and a rooted copy by the isomorphism onto its image subgraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host with fewer than two vertices outside the copy supplies no extension. Extra host edges at the new endpoints can be omitted from the extension subgraph.",
+      "clause": "extension-endpoints",
+      "conclusion": "These conditions give exactly the endpoint pairs of the paper’s extensions, using the copy edges and the two specified new edges as a subgraph.",
+      "definitions": "An NNI extension consists of the copy together with two pendant edges to fresh vertices. The two edges are selected from the host to form the extension subgraph.",
+      "dependencies": "The adjacency tests use the host graph and the membership tests use the complete image of the fixed SimpleGraph.Copy.",
+      "hypotheses": "The endpoints x and y are outside the whole range and are distinct. The ordered adjacencies are from f s to x and f t to y.",
+      "nonvacuity": "Adjoining two different fresh vertices and the two specified root edges to a copy produces a qualifying pair.",
+      "quantifiers": "For a fixed rooted copy the ordered x and y range over the host vertices. Avoidable tests every pair satisfying this predicate.",
+      "scope_and_credit": "This is the NNI extension from Section 1.2, pages 4–5. The pendant degree condition refers to the selected extension subgraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoints in different components of the complement cannot close an extension. An edge between the two fresh endpoints provides a path of length one.",
+      "clause": "closable-extension",
+      "conclusion": "The reachability condition expresses an x–y path in the host that avoids every vertex of the copy, as required for closure.",
+      "definitions": "Reachable is existence of a walk in the induced complement. Removing repetitions gives a path with the same endpoints and with vertices still in the complement.",
+      "dependencies": "Mathlib SimpleGraph.induce and Reachable express host adjacency restricted to vertices outside Set.range f.",
+      "hypotheses": "The first two conjuncts of Extension certify that x and y belong to the complement used for both subtype endpoints.",
+      "nonvacuity": "A host can contain the specified extension and the edge between its two fresh endpoints, which realizes the closable case.",
+      "quantifiers": "For each certified extension of the fixed copy, reachability is tested for its ordered endpoints in the graph on the complement of that same copy.",
+      "scope_and_credit": "Section 1.2, page 5, requires a path disjoint from the copy’s vertex set. Adjacency of path vertices to the copy in the host is allowed in this setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When no extension exists the universal implication holds vacuously. The paper explicitly calls such a copy simplicial after Definition 1.6.",
+      "clause": "avoidable-copy",
+      "conclusion": "A witness of Avoidable can close every extension of that copy by reachability in its complement.",
+      "definitions": "Avoidable gives the closability implication for every host pair. Pairs that fail Extension contribute no additional requirement.",
+      "dependencies": "Avoidable uses the local Extension predicate and host-induced complement reachability, with the two endpoint membership proofs from Extension.",
+      "hypotheses": "For every pair that does form an extension the endpoint and adjacency conditions are those of the very same copy and ordered roots.",
+      "nonvacuity": "The identity copy in a host equal to H is avoidable since its range is the entire host and no fresh endpoints exist.",
+      "quantifiers": "The copy f and its roots are fixed before the universal quantifier over both host vertices and the implication from their extension certificate.",
+      "scope_and_credit": "Definition 1.6 on page 5 attributes avoidability to an individual rooted copy in a particular host and quantifies over all its extensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Hosts too small to contain H impose no obligation. The quantifier includes the empty host and disconnected hosts.",
+      "clause": "finite-host-inherence",
+      "conclusion": "The existential witness is a rooted copy in that same host which satisfies the universal extension condition in Avoidable.",
+      "definitions": "Nonempty (SimpleGraph.Copy H G) expresses subgraph containment. Specifying the two root images adds no further restriction on host containment.",
+      "dependencies": "Relabeling the finite host by Fin m transports copies, complements, adjacencies and reachability. The existential uses the local Avoidable predicate.",
+      "hypotheses": "The implication for a host assumes that it contains H. No connectivity or additional structural hypothesis is imposed on the host.",
+      "nonvacuity": "Taking G to be H makes the containment hypothesis true. The paper also proves inherence for endpoint-rooted paths across the full host quantifier.",
+      "quantifiers": "Every host size m and every simple graph on Fin m is tested. A containing host must supply some avoidable copy f, which may differ from the witness of containment.",
+      "scope_and_credit": "Definition 1.8 on page 5 supplies the containing-host implication. The archived finite-graph formulation fixes both the host and pattern domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Looplessness excludes u = s. The other root may equal u, including when H is an endpoint-rooted single edge.",
+      "clause": "leaf-and-inherence-premises",
+      "conclusion": "For any degree-one first root there is exactly one u that triggers the adjacency hypothesis, so the quantified implication applies to its actual edge.",
+      "definitions": "The equivalence says the neighbors of s form the singleton {u}. In a finite simple graph this is equivalent to degree one, with u determined uniquely.",
+      "dependencies": "Mathlib simple graph degree counts the finite neighbor set, while the local Inherent predicate encodes the intact-graph premise.",
+      "hypotheses": "The original rooted graph satisfies Inherent H s t and the leaf condition at s, in addition to the ordered distinct-root conditions.",
+      "nonvacuity": "A single edge with its endpoints as the roots has the unique neighbor required here, and the endpoint-rooted path inherence theorem supplies the other premise.",
+      "quantifiers": "The neighbor u is a universally bound vertex parameter. For each such choice the adjacency equivalence tests all pattern vertices v.",
+      "scope_and_credit": "Conjecture 6.4, page 21, assumes inherence of H and degree one at its first root. The singleton characterization spells out the edge the authors specify.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first root becomes isolated and stays in the pattern and copy range. If the deleted edge joins the roots, the degree of the second root also decreases by one and the degree order still holds.",
+      "clause": "single-edge-deletion-conclusion",
+      "conclusion": "The positive implication transfers inherence from H to the graph with the edge removed. Its target therefore states the original conjecture in the direction given on page 21.",
+      "definitions": "The singleton of Sym2.mk (s, u) denotes one unordered edge. deleteEdges removes this edge and keeps the graph on the same Fin n carrier.",
+      "dependencies": "Mathlib deleteEdges and Sym2.mk give the edge operation. The consequent calls the same Inherent definition used for the original graph.",
+      "hypotheses": "The singleton neighbor premise guarantees that the specified edge exists in H and that it is the only edge incident with s.",
+      "nonvacuity": "Proposition 6.3 proves the consequent for endpoint-rooted paths with at least two vertices, where the edge exists and is actually removed.",
+      "quantifiers": "After the four premises are met the consequent applies Inherent to the deleted pattern at the same s and t, with its own universal host quantifier.",
+      "scope_and_credit": "Gurvich, Krnc, Milanič, and Vyalyi state the general implication as Conjecture 6.4. Their Proposition 6.3 proves the endpoint-rooted path case, and the pinned TrureTuring result supplies the general finite refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e554208337cacf72587506b134d5f2b46de75eba9cbab6f7351523e39e846e74",
+  "repository": "lean4human/L4H-20261209-151604-6F6E-GurvichKrncMilanicVyalyiLeafRootEdgeDeletion",
+  "reviewer_operation": "site-review-piUWNUfX2ME-d5RnW3L0_7UN_ujr4nwpIp8zHib1VYE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README represents arXiv:2611.06636v1, Section 6, Conjecture 6.4, printed page 21, with the definitions and root order from Section 1.2, printed pages 4–5. The eight clauses cover the two finite graph domains, ordered distinct roots, degree one, inherence before deletion, the NNI copy and extension semantics, closure outside the copy, and the full inherence conclusion after deleting the unique edge with both roots kept. Proposition 6.3 proves the endpoint-rooted path case. The pinned TrureTuring result refutes the general finite statement, which the paper presents as a conjecture. The separate disjoint-union equivalence in Conjecture 6.1 does not supply a premise of Conjecture 6.4.",
+  "source_digest": "8eb58ac7956981cbddba7c61fa41c174ced452b47ecebc2b06b99c07b85624ca",
+  "target_id": "proposition"
+}
