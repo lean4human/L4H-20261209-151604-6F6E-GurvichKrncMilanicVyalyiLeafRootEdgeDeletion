@@ -24,6 +24,30 @@
           "value": "这个猜想研究删去一条边使一个根成为孤立点时，双根图能否保有固有性。它将作者关于双根均为端点的路径结论推广到任意具有固有性的双根图，要求第一个根的度为一。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty hosts and hosts smaller than the pattern cannot contain it. Copies without extensions are avoidable. Deletion isolates the first root and may isolate the second as well. Every pattern vertex is retained.",
+        "correspondence": {
+          "conclusion": "Apply the same inherence predicate to the graph with the singleton unordered edge removed, using the unchanged carrier and the same ordered roots.",
+          "correspondence": "Adjacency to s if and only if equality with u expresses degree one. SimpleGraph.Copy selects an NNI copy and the complement-induced Reachable condition expresses closure by a path outside its range.",
+          "definitions": "Section 1.2, printed pages 4–5, supplies NNI subgraph copies and extensions, closability by a path avoiding the copy, avoidability for every extension, and inherence in every containing host.",
+          "hypotheses": "The pattern is any finite simple graph. Its first root has degree at most the second root’s degree and differs from the second root. It has exactly one neighbor at the first root and is inherent before deletion.",
+          "reviewer": "site-review-piUWNUfX2ME-d5RnW3L0_7UN_ujr4nwpIp8zHib1VYE",
+          "scope": "Finite simple patterns and hosts range over all cardinalities, with disconnected graphs allowed. Conjecture 6.4 is stated as the deletion implication in the frozen target. The proof candidate supplies its negation.",
+          "source_statement": "The frozen README states Conjecture 6.4 from Section 6, printed page 21, with the Section 1.2 root convention. An inherent rooted graph with distinct roots and first-root degree one is conjectured to remain inherent after deleting its first-root edge."
+        },
+        "dependencies": "The target imports Mathlib and defines Extension, Avoidable and Inherent locally. The pinned TrureTuring declaration and revision belong to the separate refutation candidate.",
+        "domains": "A labeling by Fin of the cardinality represents every finite simple pattern or host. The endpoints of each extension are vertices of the host outside the image of the chosen copy.",
+        "evidence": {
+          "audit_sha256": "597cf126e78d8f9a166d18ae58f14db4780359ebc979ebcebe445a6ca28e8ad6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e554208337cacf72587506b134d5f2b46de75eba9cbab6f7351523e39e846e74"
+        },
+        "nonvacuity": "Endpoint-rooted paths with at least two vertices meet the degree and inherence premises by the paper’s path result. The copy and extension clauses also apply to graphs formed by adjoining the two specified pendant edges.",
+        "preparer": "site-publication-3008007efc985e035afa95a8c220c856813e31a9",
+        "reviewer": "site-review-piUWNUfX2ME-d5RnW3L0_7UN_ujr4nwpIp8zHib1VYE",
+        "source_sha256": "8eb58ac7956981cbddba7c61fa41c174ced452b47ecebc2b06b99c07b85624ca",
+        "target_digest": "7a328497eac49d4201333c22ee600e6187c16609d0a01c41e1c633065a75d9a5"
+      },
       "source": {
         "authors": [
           "Vladimir Gurvich",
@@ -37,7 +61,7 @@
         "revision": "3008007efc985e035afa95a8c220c856813e31a9",
         "sha256": "8eb58ac7956981cbddba7c61fa41c174ced452b47ecebc2b06b99c07b85624ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a328497eac49d4201333c22ee600e6187c16609d0a01c41e1c633065a75d9a5"
     }
   }
