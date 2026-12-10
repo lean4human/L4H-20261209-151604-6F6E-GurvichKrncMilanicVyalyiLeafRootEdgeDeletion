@@ -34,11 +34,11 @@
         "locator": "arXiv:2611.06636v1, Section 6, Conjecture 6.4 (printed p. 21), with the NNI definitions and root order in Section 1.2 (printed pp. 4–5).",
         "path": "README.md",
         "prior_credit": "Gurvich, Krnc, Milanič, and Vyalyi prove the endpoint-rooted path case in Proposition 6.3. The TrureTuring contributors refute the full conjecture in GurvichLeafRootEdgeDeletionRefutation.result. They use a six-vertex path with one internal root and a nine-vertex tree that confines the pattern after deletion.",
-        "revision": "3008007efc985e035afa95a8c220c856813e31a9",
-        "sha256": "8eb58ac7956981cbddba7c61fa41c174ced452b47ecebc2b06b99c07b85624ca"
+        "revision": "6e5ca3a93b9df0deea9a6060c148ee8abbea251e",
+        "sha256": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea"
       },
       "state": "preparing",
-      "target_digest": "7a328497eac49d4201333c22ee600e6187c16609d0a01c41e1c633065a75d9a5"
+      "target_digest": "239852c5edc8feee5c529df64dd2d2af8283ce91f268c8509f6dd975419556b3"
     }
   }
 }
