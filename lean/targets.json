@@ -24,6 +24,30 @@
           "value": "这个猜想研究删去一条边使一个根成为孤立点时，双根图能否保有固有性。它将作者关于双根均为端点的路径结论推广到任意具有固有性的双根图，要求第一个根的度为一。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero- and one-vertex patterns cannot supply distinct roots. A host without a copy satisfies the inherence implication. A copy with no extensions is avoidable. The leaf’s neighbor can be the second root and the deletion can disconnect the graph.",
+        "correspondence": {
+          "conclusion": "The two-rooted graph obtained by deleting exactly the unordered edge between the first root and its unique neighbor is inherent with the same vertex set and roots.",
+          "correspondence": "The frozen Lean target states the positive implication, using Mathlib adjacency, copy, edge deletion, induced graph and reachability. The fixed upstream theorem proves its negation through the definition of claim with the same predicates and premises.",
+          "definitions": "A copy is an injective adjacency-preserving map. The ordered extension endpoints are fresh and distinct. The path for closability lies in the induced graph outside the copy. Inherence quantifies over containing finite hosts and asks for an avoidable copy.",
+          "hypotheses": "H is a finite simple graph with distinct roots s and t in nondecreasing degree order. The first root has a unique neighbor and the two-rooted graph is inherent.",
+          "reviewer": "site-review-H7uFpqH-mA-DPXbu44AwWUp0PCoHQSiF46PNW4k_3Hk",
+          "scope": "The reviewed target is the finite simple graph formulation of Conjecture 6.4, including disconnected graphs. Proposition 6.3 establishes the source authors’ endpoint-rooted path case and Conjecture 6.1 concerns disjoint union.",
+          "source_statement": "Non-induced inherent graphs, arXiv:2611.06636v1, §6, printed p. 21, Conjecture 6.4. Section 1.2, pp. 4–5, supplies the root order and Definitions 1.6 and 1.8."
+        },
+        "dependencies": "The target imports Mathlib and defines Extension, Avoidable and Inherent locally. Its edge deletion uses the two-argument Sym2.mk constructor. The separate proof candidate imports the pinned TrureTuring result.",
+        "domains": "The pattern is any SimpleGraph on Fin n and a host is any SimpleGraph on Fin m. Bijections with these carriers preserve adjacency, root degrees, image complements, and all copy and path predicates.",
+        "evidence": {
+          "audit_sha256": "f19b164eae4b08634806024e5b003e63ba9cb360598585b48e804f8088fb5ab6",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9c7ae4214815a353561a357d98b38af3433e6fda181709595ca817eaafcd609d"
+        },
+        "nonvacuity": "An endpoint-rooted path with at least two vertices meets the leaf and root assumptions and is inherent by the source. The fixed refutation witnesses failure of the full implication by using a different root placement and a confining host for the deleted graph.",
+        "preparer": "site-publication-6e5ca3a93b9df0deea9a6060c148ee8abbea251e",
+        "reviewer": "site-review-H7uFpqH-mA-DPXbu44AwWUp0PCoHQSiF46PNW4k_3Hk",
+        "source_sha256": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea",
+        "target_digest": "239852c5edc8feee5c529df64dd2d2af8283ce91f268c8509f6dd975419556b3"
+      },
       "source": {
         "authors": [
           "Vladimir Gurvich",
@@ -37,7 +61,7 @@
         "revision": "6e5ca3a93b9df0deea9a6060c148ee8abbea251e",
         "sha256": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "239852c5edc8feee5c529df64dd2d2af8283ce91f268c8509f6dd975419556b3"
     }
   }
