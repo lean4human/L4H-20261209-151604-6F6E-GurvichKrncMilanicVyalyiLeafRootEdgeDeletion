@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 and Fin 1 have no admissible pair of distinct roots. Ties in root degree satisfy the weak inequality, and connectivity is unrestricted.",
+      "clause": "finite-ordered-distinct-roots",
+      "conclusion": "The ordered roots named in the initial graph are the two roots named in the conclusion after deleting the edge.",
+      "definitions": "SimpleGraph encodes the simple undirected graph structure. Transport along a bijection with Fin n preserves adjacency, degrees, and the specified roots.",
+      "dependencies": "The finite degree uses the neighbor set of s or t in the input graph itself. No property of a host is assumed for the degree comparison.",
+      "hypotheses": "The order d_H(s) ≤ d_H(t) comes from §1.2 on p. 4. The inequality s ≠ t is stated in Conjecture 6.4 on p. 21.",
+      "nonvacuity": "The two endpoints of a graph consisting of a single edge give a choice of distinct roots, both of degree one.",
+      "quantifiers": "The source ranges over patterns and ordered root choices. Lean ranges over every cardinality n and every graph and root choice on Fin n.",
+      "scope_and_credit": "The root-order convention belongs to the four paper authors. The target states Conjecture 6.4 in the finite simple graph setting used in the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity map gives a copy when the host equals H, and a host with too few vertices for H admits no copy.",
+      "clause": "subgraph-copy",
+      "conclusion": "The existential copy in the consequent carries the avoidability test using the two specified roots of that same copy.",
+      "definitions": "A SimpleGraph.Copy consists of an injective graph homomorphism. Its image subgraph has the pattern edges and may have additional ambient host adjacencies.",
+      "dependencies": "The Mathlib copy type preserves adjacencies. The set of copied vertices is Set.range f, which is used for the extension and reachability tests.",
+      "hypotheses": "The image roots are f(s) and f(t) for the selected copy f. Injectivity preserves the distinctness of the pattern roots.",
+      "nonvacuity": "An identity map on H gives a concrete inhabitant of the copy type. Additional edges on its image are allowed for copies in larger hosts.",
+      "quantifiers": "For any finite host G, the premise quantifies existence of a copy, and the conclusion can choose a copy elsewhere in that same host.",
+      "scope_and_credit": "This is the not necessarily induced subgraph embedding and rooted subgraph definition from §1.2, printed p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An endpoint inside the range or a repeated endpoint fails the extension test. A host with one vertex outside the copy has no two-endpoint extension of that copy.",
+      "clause": "extension-endpoints",
+      "conclusion": "Each pair satisfying these conditions gives an extension for which the path condition is tested. Every source extension supplies such a pair.",
+      "definitions": "The extension subgraph adds the two new endpoints and the two specified pendant edges to the copy. Extra host edges may be omitted from this subgraph.",
+      "dependencies": "The extension predicate uses host adjacency and the actual range of the chosen copy. It applies before any reachability test.",
+      "hypotheses": "The first two conjuncts put both endpoints outside the whole copy, the third enforces distinctness, and the last two attach them to their respective image roots.",
+      "nonvacuity": "Adding two fresh pendant vertices at the respective image roots in a containing host gives a pair satisfying the extension predicate.",
+      "quantifiers": "The avoidability test ranges over every ordered pair of vertices x and y of the host for each fixed copy f.",
+      "scope_and_credit": "The extension graph and its interpretation as a host subgraph are the definitions on pp. 4–5 of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero extensions the universally quantified implication holds. With a genuine extension, distinct endpoints exclude a length-zero walk.",
+      "clause": "closability-and-avoidability",
+      "conclusion": "The existence of an exterior path for each extension gives precisely avoidability under Definition 1.6.",
+      "definitions": "The induced graph on the complement has exactly the host edges between vertices outside the range. Reachability there is equivalent to existence of a path there.",
+      "dependencies": "Definition 1.6 uses the preceding path criterion. Lean uses the graph obtained by inducing on the range complement and the native Reachable relation.",
+      "hypotheses": "The first and second conjuncts of Extension supply the membership proofs for the two endpoints of the induced graph.",
+      "nonvacuity": "Two valid endpoints can lie in different components of the exterior graph, so an extension can fail the reachability test.",
+      "quantifiers": "For the fixed host and copy, every ordered pair of possible endpoints is checked under its extension hypothesis.",
+      "scope_and_credit": "The path criterion and Definition 1.6 are on p. 5. Inducing on the exterior concerns closability, while copies and extensions are host subgraphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected hosts are allowed. The empty host and any smaller host satisfy the implication for an admissible pattern because they cannot contain it.",
+      "clause": "inherence",
+      "conclusion": "Inherent H s t is the premise in the conjecture and the same predicate is demanded for the graph after deletion.",
+      "definitions": "Inherence is conditional existence of an avoidable rooted copy in each host that contains the underlying pattern graph.",
+      "dependencies": "This clause uses SimpleGraph.Copy for containment and the local Avoidable definition for the existential witness within the same host.",
+      "hypotheses": "An underlying copy f automatically has the designated images f(s) and f(t). An arbitrary witness of host containment imposes no constraint on the avoidable witness.",
+      "nonvacuity": "The host H contains its identity copy. The fixed upstream result provides a host that contains the deleted pattern with every copy failing avoidability.",
+      "quantifiers": "Lean quantifies over every m and every G on Fin m. Relabeling by vertex cardinality covers all finite simple hosts.",
+      "scope_and_credit": "Definition 1.8 on p. 5 supplies both quantifier directions of this conditional existence predicate in the finite convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree zero or degree greater than one, no u can satisfy the equivalence. The neighbor is allowed to equal t.",
+      "clause": "unique-leaf-edge-and-premise",
+      "conclusion": "The singleton edge set contains the unordered pair of s and u. Deleting it isolates s while the vertex type and the root arguments are retained.",
+      "definitions": "The equivalence says that the neighbors of s form the singleton containing u. In a finite simple graph this is exactly degree one together with the chosen neighbor.",
+      "dependencies": "The allowed edge is identified by the unique-neighbor predicate. The corrected expression Sym2.mk s u supplies both inputs of the unordered-pair constructor.",
+      "hypotheses": "The adjacency equivalence implies H.Adj s u, and looplessness implies u differs from s. Inherent H s t is a further premise.",
+      "nonvacuity": "A single edge rooted at its distinct endpoints has degree one at the first root and u equal to t, realizing this allowed boundary case.",
+      "quantifiers": "The claim ranges over candidate neighbors u and requires the displayed equivalence for every vertex v of H.",
+      "scope_and_credit": "The degree-one and inherence assumptions are stated in Conjecture 6.4. The finite unique-neighbor expression is their direct graph-theoretic translation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex s may become an isolated component, and if t was its neighbor then the degree of t also decreases. The new order follows from the degree of s being zero.",
+      "clause": "deletion-preserves-inherence",
+      "conclusion": "The target asserts that the deleted pattern is inherent under these hypotheses. The fixed TrureTuring result proves the negation of this full implication.",
+      "definitions": "The graph H prime is the original graph with just the specified undirected edge removed. Its vertices and roots retain their identities.",
+      "dependencies": "The target uses Mathlib deleteEdges and the same local Inherent predicate before and after deletion. The source conjecture itself does not depend on the later refutation.",
+      "hypotheses": "The antecedent combines the degree order, distinctness, unique neighbor of s, and inherence of the original rooted graph.",
+      "nonvacuity": "Proposition 6.3 supplies the proven endpoint-rooted path case. The fixed refutation instead starts with an inherent six-vertex path whose second root is internal.",
+      "quantifiers": "The outer implication is universal in patterns and root choices. The resulting inherence predicate ranges separately over all finite hosts of the deleted pattern.",
+      "scope_and_credit": "The paper authors propose Conjecture 6.4 and prove Proposition 6.3. TrureTuring contributors supply the full finite refutation in the pinned result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c7ae4214815a353561a357d98b38af3433e6fda181709595ca817eaafcd609d",
+  "repository": "lean4human/L4H-20261209-151604-6F6E-GurvichKrncMilanicVyalyiLeafRootEdgeDeletion",
+  "reviewer_operation": "site-review-H7uFpqH-mA-DPXbu44AwWUp0PCoHQSiF46PNW4k_3Hk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the finite graph and ordered distinct roots, the not necessarily induced copies and extensions, the exterior path criterion and universal avoidability condition, conditional existence in all finite containing hosts, the degree-one and inherence premises, and the conclusion after deletion of one edge with both roots retained. Pages 4–5 of arXiv:2611.06636v1 supply the definitions, and p. 21 states the full conjecture. Proposition 6.3 is the proven endpoint-rooted path case. The pinned TrureTuring theorem separately refutes the full finite implication.",
+  "source_digest": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea",
+  "target_id": "proposition"
+}

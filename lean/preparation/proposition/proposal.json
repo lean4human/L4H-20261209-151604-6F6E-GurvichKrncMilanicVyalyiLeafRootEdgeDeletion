@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(H\\) be a finite simple graph with distinct roots \\(s,t\\) ordered so that \\(d_H(s)\\le d_H(t)\\).",
+      "id": "finite-ordered-distinct-roots",
+      "lean_fragment": "exact ∀ (n : ℕ) (H : SimpleGraph (Fin n)) (s t u : Fin n),\n    H.degree s ≤ H.degree t → s ≠ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of \\((H,s,t)\\) in \\(G\\) is given by an injective adjacency-preserving map \\(f:V(H)\\to V(G)\\) with roots \\(f(s),f(t)\\).",
+      "id": "subgraph-copy",
+      "lean_fragment": "Nonempty (SimpleGraph.Copy H G) → ∃ f : SimpleGraph.Copy H G, Avoidable f s t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pair of distinct vertices \\(x,y\\) outside \\(f(V(H))\\) gives an extension if \\(x\\) is adjacent to \\(f(s)\\) and \\(y\\) to \\(f(t)\\).",
+      "id": "extension-endpoints",
+      "lean_fragment": "x ∉ Set.range f ∧ y ∉ Set.range f ∧ x ≠ y ∧ G.Adj (f s) x ∧ G.Adj (f t) y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The extension is closable if \\(x\\) and \\(y\\) are joined by a path in the subgraph of \\(G\\) induced on \\(V(G)\\setminus f(V(H))\\). A copy is avoidable if every extension is closable.",
+      "id": "closability-and-avoidability",
+      "lean_fragment": "∀ x y, (h : Extension f s t x y) →\n    (G.induce (Set.range f)ᶜ).Reachable ⟨x, h.1⟩ ⟨y, h.2.1⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The triple \\((H,s,t)\\) is inherent if every finite simple host containing a copy also contains an avoidable copy.",
+      "id": "inherence",
+      "lean_fragment": "∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n    Nonempty (SimpleGraph.Copy H G) → ∃ f : SimpleGraph.Copy H G, Avoidable f s t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose \\((H,s,t)\\) is inherent and \\(d_H(s)=1\\). Let \\(H'\\) be obtained by deleting the unique edge incident with \\(s\\), keeping the vertex set and both roots.",
+      "id": "unique-leaf-edge-and-premise",
+      "lean_fragment": "(∀ v, H.Adj s v ↔ v = u) → Inherent H s t →\n      Inherent (H.deleteEdges {Sym2.mk s u}) s t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then \\((H',s,t)\\) is inherent.",
+      "id": "deletion-preserves-inherence",
+      "lean_fragment": "Inherent H s t →\n      Inherent (H.deleteEdges {Sym2.mk s u}) s t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e5ca3a93b9df0deea9a6060c148ee8abbea251e",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete finite implication in Conjecture 6.4. It expresses degree one by the unique neighbor of the first root, deletes the resulting unordered edge, and tests inherence with both root vertices retained.",
+      "credit": "Vladimir Gurvich, Matjaž Krnc, Martin Milanič, and Mikhail Vyalyi propose Conjecture 6.4 and prove the endpoint-rooted path case. TrureTuring contributors give the full finite refutation in GurvichLeafRootEdgeDeletionRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The paper studies inherence through avoidable not necessarily induced copies. Proposition 6.3 proves that deleting the edge incident with one endpoint preserves inherence for a path rooted at both endpoints. Conjecture 6.4 asks whether a first root of degree one suffices for an arbitrary inherent two-rooted graph.",
+      "statement": "Let \\(H\\) be a finite simple graph with distinct roots \\(s,t\\) ordered so that \\(d_H(s)\\le d_H(t)\\). Suppose \\((H,s,t)\\) is inherent and \\(d_H(s)=1\\). Let \\(H'\\) be obtained by deleting the unique edge incident with \\(s\\), keeping the vertex set and both roots. Then \\((H',s,t)\\) is inherent.",
+      "title": "Gurvich–Krnc–Milanič–Vyalyi Conjecture 6.4 on deleting the edge at a leaf root"
+    },
+    "zh": {
+      "contribution": "目标形式化猜想 6.4 在有限简单图上的完整蕴含。它以唯一邻点表达第一个根的度为一，删除两点所确定的唯一无向边，并在原顶点集上保留两个根来检验固有性。",
+      "credit": "Vladimir Gurvich、Matjaž Krnc、Martin Milanič 和 Mikhail Vyalyi 提出猜想 6.4，并证明双根均为端点的路径特例。TrureTuring 贡献者在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 GurvichLeafRootEdgeDeletionRefutation.result 给出完整有限命题的否证。",
+      "motivation": "论文通过可避免的未必诱导副本研究双根图的固有性。命题 6.3 证明了路径的两个根都在端点时，删去第一个根的唯一关联边仍保有固有性。猜想 6.4 将这个问题推广到第一个根为叶子的任意固有双根图。",
+      "statement": "设 \\(H\\) 为有限简单图，根 \\(s,t\\) 互异且满足 \\(d_H(s)\\le d_H(t)\\)。\\((H,s,t)\\) 具有固有性，且 \\(d_H(s)=1\\)。删去与 \\(s\\) 关联的唯一边，保留顶点集及两个根，所得图记为 \\(H'\\)。则 \\((H',s,t)\\) 具有固有性。",
+      "title": "Gurvich–Krnc–Milanič–Vyalyi 猜想 6.4：删去叶根的唯一关联边"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-151604-6F6E-GurvichKrncMilanicVyalyiLeafRootEdgeDeletion",
+  "review_scope": {
+    "boundary_cases": "Zero- and one-vertex patterns cannot supply distinct roots. A host without a copy satisfies the inherence implication. A copy with no extensions is avoidable. The leaf’s neighbor can be the second root and the deletion can disconnect the graph.",
+    "correspondence": {
+      "conclusion": "The two-rooted graph obtained by deleting exactly the unordered edge between the first root and its unique neighbor is inherent with the same vertex set and roots.",
+      "correspondence": "The frozen Lean target states the positive implication, using Mathlib adjacency, copy, edge deletion, induced graph and reachability. The fixed upstream theorem proves its negation through the definition of claim with the same predicates and premises.",
+      "definitions": "A copy is an injective adjacency-preserving map. The ordered extension endpoints are fresh and distinct. The path for closability lies in the induced graph outside the copy. Inherence quantifies over containing finite hosts and asks for an avoidable copy.",
+      "hypotheses": "H is a finite simple graph with distinct roots s and t in nondecreasing degree order. The first root has a unique neighbor and the two-rooted graph is inherent.",
+      "reviewer": "site-review-H7uFpqH-mA-DPXbu44AwWUp0PCoHQSiF46PNW4k_3Hk",
+      "scope": "The reviewed target is the finite simple graph formulation of Conjecture 6.4, including disconnected graphs. Proposition 6.3 establishes the source authors’ endpoint-rooted path case and Conjecture 6.1 concerns disjoint union.",
+      "source_statement": "Non-induced inherent graphs, arXiv:2611.06636v1, §6, printed p. 21, Conjecture 6.4. Section 1.2, pp. 4–5, supplies the root order and Definitions 1.6 and 1.8."
+    },
+    "dependencies": "The target imports Mathlib and defines Extension, Avoidable and Inherent locally. Its edge deletion uses the two-argument Sym2.mk constructor. The separate proof candidate imports the pinned TrureTuring result.",
+    "domains": "The pattern is any SimpleGraph on Fin n and a host is any SimpleGraph on Fin m. Bijections with these carriers preserve adjacency, root degrees, image complements, and all copy and path predicates.",
+    "nonvacuity": "An endpoint-rooted path with at least two vertices meets the leaf and root assumptions and is inherent by the source. The fixed refutation witnesses failure of the full implication by using a different root placement and a confining host for the deleted graph.",
+    "preparer": "site-publication-6e5ca3a93b9df0deea9a6060c148ee8abbea251e",
+    "reviewer": "site-review-H7uFpqH-mA-DPXbu44AwWUp0PCoHQSiF46PNW4k_3Hk",
+    "source_sha256": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea",
+    "target_digest": "239852c5edc8feee5c529df64dd2d2af8283ce91f268c8509f6dd975419556b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Gurvich",
+      "Matjaž Krnc",
+      "Martin Milanič",
+      "Mikhail Vyalyi"
+    ],
+    "locator": "arXiv:2611.06636v1, Section 6, Conjecture 6.4 (printed p. 21), with the NNI definitions and root order in Section 1.2 (printed pp. 4–5).",
+    "path": "README.md",
+    "prior_credit": "Gurvich, Krnc, Milanič, and Vyalyi prove the endpoint-rooted path case in Proposition 6.3. The TrureTuring contributors refute the full conjecture in GurvichLeafRootEdgeDeletionRefutation.result. They use a six-vertex path with one internal root and a nine-vertex tree that confines the pattern after deletion.",
+    "revision": "6e5ca3a93b9df0deea9a6060c148ee8abbea251e",
+    "sha256": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea"
+  },
+  "source_digest": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea",
+  "sources": {
+    "README.md": {
+      "sha256": "c50e0273b971ce0d87eabfb951daaf004e14088ec77a97e112ddb906c17775ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The two distinct new endpoints of an extension of the given copy. -/\nprivate def Extension {V : Type} {G : SimpleGraph V} {n : ℕ} {H : SimpleGraph (Fin n)}\n    (f : SimpleGraph.Copy H G) (s t : Fin n) (x y : V) : Prop :=\n  x ∉ Set.range f ∧ y ∉ Set.range f ∧ x ≠ y ∧ G.Adj (f s) x ∧ G.Adj (f t) y\n\nprivate def Avoidable {V : Type} {G : SimpleGraph V} {n : ℕ} {H : SimpleGraph (Fin n)}\n    (f : SimpleGraph.Copy H G) (s t : Fin n) : Prop :=\n  ∀ x y, (h : Extension f s t x y) →\n    (G.induce (Set.range f)ᶜ).Reachable ⟨x, h.1⟩ ⟨y, h.2.1⟩\n\nprivate def Inherent {n : ℕ} (H : SimpleGraph (Fin n)) (s t : Fin n) : Prop :=\n  ∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n    Nonempty (SimpleGraph.Copy H G) → ∃ f : SimpleGraph.Copy H G, Avoidable f s t\n\n/-- Gurvich–Krnc–Milanič–Vyalyi Conjecture 6.4 in the finite graph setting. -/\nnoncomputable def wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ) (H : SimpleGraph (Fin n)) (s t u : Fin n),\n    H.degree s ≤ H.degree t → s ≠ t → (∀ v, H.Adj s v ↔ v = u) → Inherent H s t →\n      Inherent (H.deleteEdges {Sym2.mk s u}) s t\n",
+    "state": "preparing",
+    "target_digest": "239852c5edc8feee5c529df64dd2d2af8283ce91f268c8509f6dd975419556b3"
+  },
+  "target_id": "proposition"
+}
