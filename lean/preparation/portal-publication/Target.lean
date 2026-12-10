@@ -19,4 +19,4 @@ noncomputable def wishpool_target_prop : Prop := by
   classical
   exact ∀ (n : ℕ) (H : SimpleGraph (Fin n)) (s t u : Fin n),
     H.degree s ≤ H.degree t → s ≠ t → (∀ v, H.Adj s v ↔ v = u) → Inherent H s t →
-      Inherent (H.deleteEdges {Sym2.mk (s, u)}) s t
+      Inherent (H.deleteEdges {Sym2.mk s u}) s t
